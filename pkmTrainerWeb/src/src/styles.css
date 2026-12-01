@@ -1,0 +1,55 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+@theme {
+    --color-primero: #1B232B;
+    --color-segundo: #FFFFFF;
+    --color-tercero: #1e3a8a;
+    --color-acento: #FDEC00;
+}
+
+@layer base {
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        font-size: 16px;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    body {
+        background-color: var(--color-primero);
+        color: var(--color-segundo);
+    }
+
+    img {
+        width: 100px;
+    }
+
+    a {
+        all: unset;
+    }
+
+    button {
+        all: unset;
+    }
+
+    h1 {
+        font-size: 4rem;
+        font-weight: bold;
+    }
+
+    h2 {
+        font-size: 3rem;
+        font-weight: bold;
+    }
+
+    h3 {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+}

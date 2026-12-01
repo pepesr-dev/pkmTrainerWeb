@@ -1,0 +1,5 @@
+{
+    "installCommand": "npm --prefix pkmTrainerWeb/src install",
+    "buildCommand": "npm --prefix pkmTrainerWeb/src run build",
+    "outputDirectory": "pkmTrainerWeb/src/dist/pkm-trainer-web/browser"
+}

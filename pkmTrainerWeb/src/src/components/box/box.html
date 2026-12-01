@@ -1,0 +1,58 @@
+@if (isLoading()) {
+  <section class="rounded-md p-3">
+    <p>Cargando Pokémon de la caja...</p>
+  </section>
+} @else {
+  <section class="rounded-md p-3 flex flex-col gap-2 min-w-0">
+    <!-- Cabecera con flechas + número de caja -->
+    <header class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-md border-2">
+      <button
+        type="button"
+        class="px-3 py-1 rounded font-bold disabled:opacity-30 cursor-pointer disabled:cursor-default"
+        [disabled]="currentBoxIndex() === 0"
+        (click)="prevBox()"
+        aria-label="Caja anterior"
+      >
+        ◀
+      </button>
+
+      <span class="font-bold tracking-wide uppercase">CAJA {{ currentBoxIndex() + 1 }}</span>
+
+      <button
+        type="button"
+        class="px-3 py-1 rounded font-bold disabled:opacity-30 cursor-pointer disabled:cursor-default"
+        [disabled]="currentBoxIndex() >= boxes().length - 1"
+        (click)="nextBox()"
+        aria-label="Caja siguiente"
+      >
+        ▶
+      </button>
+    </header>
+
+    <!-- Cuadrícula 6x5 -->
+    <article class="grid grid-cols-6 grid-rows-5 gap-1 p-2 rounded-md border-2">
+      @for (slot of currentSlots(); track $index) {
+        <div class="aspect-square flex items-center justify-center">
+          @if (slot; as pkm) {
+            <button
+              type="button"
+              class="w-full h-full flex items-center justify-center cursor-pointer"
+              [title]="'#' + pkm.id + ' ' + pkm.species + ' (Nv. ' + pkm.level + ')'"
+              (click)="selectPokemon(pkm)"
+            >
+              @if (pkm.sprite) {
+                <img
+                  class="w-20 h-20 object-contain object-bottom [image-rendering:pixelated]"
+                  [src]="pkm.sprite"
+                  [alt]="pkm.species + ' #' + pkm.id"
+                />
+              } @else {
+                <span class="text-xs font-bold">#{{ pkm.id }}</span>
+              }
+            </button>
+          }
+        </div>
+      }
+    </article>
+  </section>
+}
